@@ -51,6 +51,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: windows-builds
+          if-no-files-found: error
           path: |
             dist/EvoFox-Blaze-Control.exe
             dist/EvoFox-Blaze-Control-Setup.exe
@@ -75,13 +76,15 @@ jobs:
         run: |
           chmod +x packaging/linux/build_appimage.sh
           ./packaging/linux/build_appimage.sh
+          cp 99-evofox-blaze.rules dist/99-evofox-blaze.rules
       - name: Upload Linux artifacts
         uses: actions/upload-artifact@v4
         with:
           name: linux-builds
+          if-no-files-found: error
           path: |
             dist/EvoFox-Blaze-Control-*.AppImage
-            99-evofox-blaze.rules
+            dist/99-evofox-blaze.rules
 
   release:
     name: Publish GitHub Release
@@ -99,4 +102,4 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           generate_release_notes: true
-          files: release-assets/*
+          files: release-assets/**/*
