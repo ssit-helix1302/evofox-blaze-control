@@ -1,0 +1,27 @@
+# Bytecode and Python environments
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Packaging and build artifacts
+build/
+dist/
+*.AppImage
+AppDir/
+packaging/windows/Output/
+packaging/linux/build/
+packaging/linux/dist/
+
+# User presets and local test outputs
+preset.json
+evofox_blaze_preset.json
+
+# IDE and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,3 @@
+# Allow nonroot users to access the EvoFox Blaze gaming mouse hidraw interfaces (VID 0x30FA, PID 0x1440 / 0x1E01)
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="30fa", ATTRS{idProduct}=="1440", MODE="0666", TAG+="uaccess"
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="30fa", ATTRS{idProduct}=="1e01", MODE="0666", TAG+="uaccess"

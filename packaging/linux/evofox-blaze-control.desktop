@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=EvoFox Blaze Control
+Comment=Configure DPI, RGB lighting, buttons, and macros for the EvoFox Blaze mouse
+Exec=EvoFox-Blaze-Control
+Icon=evofox-blaze-control
+Categories=Utility;Settings;HardwareSettings;
+Terminal=false
+StartupWMClass=EvoFox Blaze Software
