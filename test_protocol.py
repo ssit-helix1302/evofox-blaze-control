@@ -150,9 +150,9 @@ class ProtocolTests(unittest.TestCase):
         self.assertEqual((enc2[0x20] >> 4, enc2[0x21] >> 4, enc2[0x22] >> 4), (0, 15, 8))
 
     def test_apply_config_8byte_chunks_and_verify(self):
-        from hid_win import EvoFoxMouseDevice, HidDeviceInfo
+        from hid_common import BaseEvoFoxMouseDevice, HidDeviceInfo
 
-        dev = EvoFoxMouseDevice(
+        dev = BaseEvoFoxMouseDevice(
             HidDeviceInfo(
                 path="mock",
                 vid=0x30FA,
@@ -237,7 +237,7 @@ class ProtocolTests(unittest.TestCase):
         self.assertEqual(dec.led_color_mask, 0b0101011)
 
     def test_full_eeprom_buttons_reactive_and_macros(self):
-        from hid_win import EvoFoxMouseDevice, HidDeviceInfo
+        from hid_common import BaseEvoFoxMouseDevice, HidDeviceInfo
 
         cfg = MouseConfig(active_profile=1, led_mode=12, fire_time=60)
         cfg.ensure_extended()
@@ -278,7 +278,7 @@ class ProtocolTests(unittest.TestCase):
         self.assertEqual(dec.react_types, [0, 0, 2, 3, 0, 1, 2, 0])
 
         # Verify apply_full_config writes strictly <= 8 byte chunks and verifies cleanly
-        dev = EvoFoxMouseDevice(
+        dev = BaseEvoFoxMouseDevice(
             HidDeviceInfo("mock", 0x30FA, 0x1440, 0, "Mock Blaze", 0xFF01, 0x0001, 8)
         )
         eeprom = bytearray(default_full_eeprom_image())
